@@ -86,6 +86,7 @@ Key design decisions:
 ```
 pdf-tts/
 ├── README.md                         ← this file
+├── LICENSE                           ← GPL-3.0
 ├── settings.gradle.kts
 ├── build.gradle.kts
 ├── gradle.properties                 ← `pdftts.abis` = which CPU architectures to package
@@ -326,18 +327,24 @@ need a `VoicePack` that lists its `Speaker`s.
   voices whose **training-data licences are non-commercial** (Lessac, Ryan) are included and labelled
   in the UI.
 
+**Decided**
+
+* **Licence: GPL-3.0** (see [`LICENSE`](LICENSE)). This matches espeak-ng, which piper-phonemize
+  statically includes, so the source and the APK are licence-consistent.
+* **Personal use only.** That is why the non-commercial voices (Lessac, Ryan) stay in the catalogue,
+  with Lessac as the default.
+
 **Open questions**
 
-1. **Licensing of the app itself.** piper-phonemize statically includes **espeak-ng (GPL-3.0)**, so a
-   distributed APK must be GPL-3.0-compatible. Fine for personal or open-source use; a closed-source
-   product would need a different phonemizer. What licence should this repository use?
-2. **Voice licences.** Several voices are public domain, CC0 or CC-BY. Lessac (Blizzard licence) and
-   Ryan (CC BY-NC-SA) are **non-commercial**. If commercial use is planned, drop those two and default
-   to Kristin, John or Cori (public domain) or Kokoro (Apache-2.0).
-3. **Bundling a voice in the APK** for zero-setup installs would add about 64 MB. Should one be bundled?
+1. **Bundling a voice in the APK** for zero-setup installs would add about 64 MB. Should one be bundled?
    Today the design keeps the APK small instead.
-4. **Distribution channel.** Play Store, F-Droid or side-loading? F-Droid would require building the
-   native AARs from source.
+2. **Distribution channel.** Side-loading is assumed. F-Droid would require building the native AARs
+   from source.
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0**; see [`LICENSE`](LICENSE).
+It is intended for personal use. Voice models keep their own licences (shown in the app and below).
 
 ### Third-party components
 
