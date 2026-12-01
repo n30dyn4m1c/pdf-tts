@@ -1,0 +1,23 @@
+# Gradle / build output
+.gradle/
+build/
+/local.properties
+/captures
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Native AARs are downloaded by `./gradlew fetchNativeLibs` (see README)
+/app/libs/*.aar
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+
+# Signing material must never be committed
+*.jks
+*.keystore
+keystore.properties
