@@ -1,11 +1,10 @@
 name: Build APK
 
 # Builds the release APK on every push and pull request.
-# Pushes to main also publish it as a GitHub Release, so the newest APK is always at
+# Pushes to the default branch also publish it as a GitHub Release, so the newest APK is always at
 # https://github.com/n30dyn4m1c/pdf-tts/releases/latest
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -67,7 +66,7 @@ jobs:
           path: ${{ steps.apk.outputs.name }}
 
       - name: Publish GitHub Release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
